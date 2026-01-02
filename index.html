@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mahira!</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #ffe6f0;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  #main {
+    padding: 20px;
+  }
+  img {
+    max-width: 80%;
+    margin: 10px auto;
+    border-radius: 15px;
+    display: block;
+  }
+  h1 {
+    color: #ff3399;
+    font-size: 36px;
+    margin: 10px 0;
+  }
+  p {
+    font-size: 20px;
+    color: #333;
+  }
+  #letterPopup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 500px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+  }
+  #letterPopup p {
+    font-size: 18px;
+    color: #555;
+  }
+  #closeLetter {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #ff3399;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #countdown {
+    font-size: 24px;
+    color: #ff0066;
+    margin-top: 20px;
+  }
+  .typing {
+    font-size: 28px;
+    color: #ff0066;
+    font-weight: bold;
+    margin: 20px 0;
+    height: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div id="main">
+  <h1>Happy Birthday Mahira! 🎂</h1>
+  <div class="typing" id="typingText"></div>
+
+  <img src="mahira1.jpg" alt="Mahira Photo">
+  <img src="mahira2.jpg" alt="Mahira Photo">
+  <img src="mahira3.jpg" alt="Mahira Photo">
+
+  <button onclick="showLetter()" style="margin-top:20px;padding:10px 20px;font-size:18px;border-radius:10px;border:none;background:#ff3399;color:white;cursor:pointer;">Open My Letter 💌</button>
+
+  <div id="countdown"></div>
+</div>
+
+<div id="letterPopup">
+  <p>My dear Mahira,</p>
+  <p>You are the sunshine in my life. Your smile and your eyes make every moment special. I love you more than words can say. Happy Birthday! 💖</p>
+  <button id="closeLetter" onclick="closeLetter()">Close</button>
+</div>
+
+<audio id="bgMusic" src="jhol.mp3"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+<script>
+// 🎵 Play music on tap
+document.body.addEventListener('click', () => {
+  document.getElementById('bgMusic').play();
+}, {once: true});
+
+// 💌 Letter popup
+function showLetter() {
+  document.getElementById('letterPopup').style.display = 'block';
+}
+function closeLetter() {
+  document.getElementById('letterPopup').style.display = 'none';
+}
+
+// ⏳ Countdown
+let countdownDate = new Date("Jan 18, 2026 00:00:00").getTime();
+let countdownEl = document.getElementById("countdown");
+
+setInterval(() => {
+  let now = new Date().getTime();
+  let distance = countdownDate - now;
+
+  let days = Math.floor(distance / (1000*60*60*24));
+  let hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  let minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  let seconds = Math.floor((distance % (1000*60)) / 1000);
+
+  countdownEl.innerHTML = `Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}, 1000);
+
+// 💖 Typing "I LOVE YOU"
+let text = "I LOVE YOU ❤️";
+let i = 0;
+function typingEffect() {
+  if(i < text.length){
+    document.getElementById('typingText').innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typingEffect, 200);
+  }
+}
+typingEffect();
+
+// 🎆 Fireworks
+const fireworks = new Fireworks.default(document.body, {
+  autoresize: true,
+  opacity: 0.6,
+  acceleration: 1.05,
+  friction: 0.97,
+  gravity: 1.5,
+  particles: 60,
+  traceLength: 3,
+  traceSpeed: 10,
+  explosion: 4,
+  intensity: 25,
+  flickering: 40,
+  lineStyle: "round",
+  hue: { min: 0, max: 360 },
+  delay: { min: 30, max: 60 }
+});
+setTimeout(() => {
+  fireworks.start();
+  setTimeout(() => fireworks.stop(), 10000);
+}, 2000);
+
+// ❤️ Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.innerText = "❤️";
+  heart.style.position = "fixed";
+  heart.style.fontSize = "28px";
+  heart.style.left = Math.random()*90 + "%";
+  heart.style.top = "90%";
+  heart.style.opacity = "0.9";
+  heart.style.pointerEvents = "none";
+  document.body.appendChild(heart);
+
+  let y = 90;
+  const rise = setInterval(() => {
+    y -= 2;
+    heart.style.top = y + "%";
+    if(y <= 20){
+      clearInterval(rise);
+      heart.remove();
+    }
+  }, 50);
+}
+
+setInterval(createHeart, 800);
+</script>
+</body>
+</html>
